@@ -31,7 +31,8 @@ jobs:
       fail-fast: false
       matrix: 
         dockerfile: ${{ fromJson(needs.changed_files.outputs.matrix) }}
-    if: ${{needs.changed_files.outputs.matrix}}
+    # Skip when no Dockerfile changed: an empty matrix fails the whole run.
+    if: ${{ needs.changed_files.outputs.matrix != '' && needs.changed_files.outputs.matrix != '[]' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
