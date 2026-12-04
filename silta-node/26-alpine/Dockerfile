@@ -1,5 +1,5 @@
 # https://hub.docker.com/_/node/tags?name=26.
-FROM node:26.13-alpine
+FROM node:26.14-alpine
 
 # Pull in security fixes for packages shipped with the base image
 RUN apk upgrade --no-cache
