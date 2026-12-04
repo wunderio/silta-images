@@ -1,6 +1,6 @@
 # https://hub.docker.com/_/node/tags
 # Node.js 26.13.1
-FROM node:26.13-alpine
+FROM node:26.14-alpine
 
 # Pull in security fixes for packages shipped with the base image
 RUN apk upgrade --no-cache
