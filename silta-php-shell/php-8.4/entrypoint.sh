@@ -1,10 +1,7 @@
 #!/bin/bash
 
-# Generate a host key on first start. /etc/ssh/keys is usually a persistent
-# volume, so keys created by earlier image versions are kept as they are.
-# New environments get a single RSA 4096 key: DSA is gone from OpenSSH 10,
-# and RSA 3072+ is the conservative choice while elliptic-curve guidance settles.
-if [ ! -f /etc/ssh/keys/ssh_host_rsa_key ]; then
+if [ ! -s /etc/ssh/keys/ssh_host_rsa_key ]; then
+    rm -f /etc/ssh/keys/ssh_host_rsa_key /etc/ssh/keys/ssh_host_rsa_key.pub
     ssh-keygen -q -f /etc/ssh/keys/ssh_host_rsa_key -N '' -t rsa -b 4096
 fi
 
