@@ -1,10 +1,9 @@
 #!/bin/bash
 
-# Generate new SSH fingerprint
-ssh-keygen -f /etc/ssh/keys/ssh_host_rsa_key -N '' -t rsa
-ssh-keygen -f /etc/ssh/keys/ssh_host_dsa_key -N '' -t dsa
-ssh-keygen -f /etc/ssh/keys/ssh_host_ecdsa_key -N '' -t ecdsa
-ssh-keygen -f /etc/ssh/keys/ssh_host_ed25519_key -N '' -t ed25519
+if [ ! -s /etc/ssh/keys/ssh_host_rsa_key ]; then
+    rm -f /etc/ssh/keys/ssh_host_rsa_key /etc/ssh/keys/ssh_host_rsa_key.pub
+    ssh-keygen -q -f /etc/ssh/keys/ssh_host_rsa_key -N '' -t rsa -b 4096
+fi
 
 # Disable password authentication entirely (Alpine advisory 2026-11-05).
 # sshd uses the first value it reads, so this drop-in wins over sshd_config.
@@ -29,10 +28,12 @@ sed -i 's/^#ClientAliveCountMax .*/ClientAliveCountMax 30/' /etc/ssh/sshd_config
 sed -i 's/^AllowTcpForwarding .*/AllowTcpForwarding yes/' /etc/ssh/sshd_config
 sed -i 's/^#PermitTunnel .*/PermitTunnel yes/' /etc/ssh/sshd_config
 
-sed -i 's/^#HostKey \/etc\/ssh\/ssh_host_rsa_key/HostKey \/etc\/ssh\/keys\/ssh_host_rsa_key/' /etc/ssh/sshd_config
-sed -i 's/^#HostKey \/etc\/ssh\/ssh_host_dsa_key/HostKey \/etc\/ssh\/keys\/ssh_host_dsa_key/' /etc/ssh/sshd_config
-sed -i 's/^#HostKey \/etc\/ssh\/ssh_host_ecdsa_key/HostKey \/etc\/ssh\/keys\/ssh_host_ecdsa_key/' /etc/ssh/sshd_config
-sed -i 's/^#HostKey \/etc\/ssh\/ssh_host_ed25519_key/HostKey \/etc\/ssh\/keys\/ssh_host_ed25519_key/' /etc/ssh/sshd_config
+# Serve every host key present on the volume, except DSA, which OpenSSH 10
+# can no longer load.
+: > /etc/ssh/sshd_config.d/10-host-keys.conf
+for key in /etc/ssh/keys/ssh_host_rsa_key /etc/ssh/keys/ssh_host_ecdsa_key /etc/ssh/keys/ssh_host_ed25519_key; do
+    [ -f "$key" ] && echo "HostKey $key" >> /etc/ssh/sshd_config.d/10-host-keys.conf
+done
 
 sed -i 's/^#AuthorizedKeysCommandUser .*/AuthorizedKeysCommandUser nobody/' /etc/ssh/sshd_config
 sed -i 's/^#AuthorizedKeysCommand .*/AuthorizedKeysCommand \/etc\/ssh\/gitauth_keys.sh %f/' /etc/ssh/sshd_config
