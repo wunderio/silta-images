@@ -10,7 +10,7 @@ A docker image used circleCI, based on `cimg/php:8.3.x` with the following addit
 ## Versions
 - PHP: 8.3.37
 - Composer: 2.8.4
-- Node: 22.23.5
+- Node: 22.24.0
 - Yarn: 1.22.22
 - Helm: v3.22.0
 - SQLite: 3.45
