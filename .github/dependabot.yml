@@ -407,6 +407,24 @@ updates:
         update-types:
           - "version-update:semver-major"
           - "version-update:semver-minor"
+  - package-ecosystem: "docker"
+    directory: "/silta-mariadb/11.8-bc"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "mariadb"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+  - package-ecosystem: "docker"
+    directory: "/silta-mariadb/12.3-bc"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "mariadb"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
 
   # silta-memcached
   - package-ecosystem: "docker"
