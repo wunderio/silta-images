@@ -32,6 +32,8 @@
 #                  exercise it)
 #   silta-rsync, silta-proxy, silta-splash (cluster-level, no project chart
 #                  coverage)
+#   silta-varnish/varnish9 (no chart defaults to it yet, and the charts' VCL
+#                  still uses synthetic(), removed in Varnish 9.1)
 #
 # See automation/image-testing.md for the full flow and the downstream repo contract.
 

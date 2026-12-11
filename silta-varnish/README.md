@@ -15,6 +15,14 @@ Varnish 7.x image specifics:
 - runs on port 8080
 - runs as varnish
 
+Varnish 9.x image specifics:
+
+- based on Debian (upstream publishes no Alpine variant for 9.x)
+- runs on port 8080
+- runs as varnish
+- the `synthetic()` VCL action was removed in 9.1; use `set resp.body` in
+  `vcl_synth` and `set beresp.body` in `vcl_backend_error` instead
+
 ## Usage
 
 docker pull wunderio/silta-varnish.
