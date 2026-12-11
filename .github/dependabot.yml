@@ -352,6 +352,13 @@ updates:
     ignore:
       - dependency-name: "geerlingguy/solr"
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: "docker"
+    directory: "/silta-solr/9"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "geerlingguy/solr"
+        update-types: ["version-update:semver-major"]
 
   # silta-splash
   - package-ecosystem: "docker"
