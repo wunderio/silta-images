@@ -378,6 +378,13 @@ updates:
     ignore:
       - dependency-name: "varnish"
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: "docker"
+    directory: "/silta-varnish/varnish9"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "varnish"
+        update-types: ["version-update:semver-major"]
 
   # silta-mariadb
   - package-ecosystem: "docker"
