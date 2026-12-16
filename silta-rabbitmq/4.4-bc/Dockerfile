@@ -34,8 +34,7 @@ RUN apt-get update && apt-get install -y \
 # Make this image bitnami compatible by creating directories and extra symlinks
 RUN mkdir -p /opt/bitnami \
     && ln -sf /opt/rabbitmq /opt/bitnami/rabbitmq \
-    && rm -rf /etc/rabbitmq \
-    && ln -s /opt/bitnami/rabbitmq/etc/rabbitmq /etc/rabbitmq
+    && rm -rf /etc/rabbitmq
 
 # Download and extract Bitnami containers repository
 RUN curl -sL "https://github.com/bitnami/containers/archive/${BITNAMI_CONTAINERS_COMMIT}.tar.gz" | tar -xz \
