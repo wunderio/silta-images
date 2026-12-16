@@ -75,8 +75,8 @@ images:
 
   # mariadb is the live site database of the long-lived master environment —
   # only same-line releases of the chart-default variant can be deployed onto
-  # its existing data. Other lines (10.3-bc, 10.6-bc) are intentionally
-  # untested.
+  # its existing data. Other lines (10.3-bc, 10.6-bc, 11.8-bc, 12.3-bc) are
+  # intentionally untested.
   silta-mariadb/11.4-bc:
     drupal-project-k8s:
       tag_key: mariadb.image.tag
