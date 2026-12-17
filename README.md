@@ -37,6 +37,10 @@ Bitnami chart compatible images:
 
 See automation folder for Scripts and docs that keep this repo's version pins from silently drifting.
 
+- `release-workflow.md`: start here. The end-to-end runbook from PR to
+  projects actually using the new image, including the `docker-hash-prefix`
+  bump in silta-circleci that forces project images to rebuild.
+
 - `bump-dependabot-image.sh` / `bump-all-dependabot-images.sh`: a dependabot
   image-bump PR only touches `FROM`. These add the rest of what a release
   actually needs - the `TAGS` bump that triggers the publish workflow, any
