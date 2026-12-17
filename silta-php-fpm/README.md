@@ -8,10 +8,10 @@ image.
 silta-php-fpm docker images are based on official php-fpm images https://hub.docker.com/_/php/tags with a few Silta-specific additions.
 
 ## Versions
-- `8.2-fpm/`: 8.2.36
-- `8.3-fpm/`: 8.3.37
-- `8.4-fpm/`: 8.4.28
-- `8.5-fpm/`: 8.5.13
+- `8.2-fpm/`: 8.2.37
+- `8.3-fpm/`: 8.3.38
+- `8.4-fpm/`: 8.4.29
+- `8.5-fpm/`: 8.5.14
 
 ## Elasticdump
 
