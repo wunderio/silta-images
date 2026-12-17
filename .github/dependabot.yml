@@ -143,6 +143,24 @@ updates:
         update-types:
           - "version-update:semver-major"
           - "version-update:semver-minor"
+  - package-ecosystem: "docker"
+    directory: "/silta-cicd/circleci-php8.6-node24-composer2"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "cimg/php"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+  - package-ecosystem: "docker"
+    directory: "/silta-cicd/circleci-php8.6-node26-composer2"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "cimg/php"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
 
   # silta-mailhog
   - package-ecosystem: "docker"
@@ -285,6 +303,15 @@ updates:
           - "version-update:semver-major"
           - "version-update:semver-minor"
   - package-ecosystem: "docker"
+    directory: "/silta-php-fpm/8.6-fpm"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "php"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+  - package-ecosystem: "docker"
     directory: "/silta-php-fpm/latest"
     schedule:
       interval: "daily"
@@ -324,6 +351,15 @@ updates:
           - "version-update:semver-minor"
   - package-ecosystem: "docker"
     directory: "/silta-php-shell/php-8.5"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "wunderio/silta-php-fpm"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+  - package-ecosystem: "docker"
+    directory: "/silta-php-shell/php-8.6"
     schedule:
       interval: "daily"
     ignore:
