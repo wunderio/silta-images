@@ -6,7 +6,8 @@ Image tags listed at `*/*/TAGS`
 
 Docker image publishing is triggered by GitHub Actions only when both are true:
 - the push target branch is `master`
-- at least one `*/*/TAGS` file changed in that push
+- at least one `*/*/TAGS` file changed in that push, or any file changed in a
+  variant folder whose `TAGS` contains `latest`
 
 If you change `TAGS` on a feature branch, the publish workflow does not run
 until that change is merged/pushed to `master`.
@@ -36,6 +37,10 @@ Bitnami chart compatible images:
 ## Automation
 
 See automation folder for Scripts and docs that keep this repo's version pins from silently drifting.
+
+- `release-workflow.md`: start here. The end-to-end runbook from PR to
+  projects actually using the new image, including the `docker-hash-prefix`
+  bump in silta-circleci that forces project images to rebuild.
 
 - `bump-dependabot-image.sh` / `bump-all-dependabot-images.sh`: a dependabot
   image-bump PR only touches `FROM`. These add the rest of what a release

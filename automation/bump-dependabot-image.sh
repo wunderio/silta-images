@@ -162,10 +162,9 @@ PYEOF
     PINNED*|COUNTER*) MODIFIED_FILES+=("$TAGS_FILE") ;;
     NOTAGS) echo "    (TAGS file is empty, nothing to bump)" ;;
     NOTRIGGER*)
-      echo "    !!! Last line has no version counter to bump (e.g. a bare"
-      echo "        'latest' tag) - merging as-is will NOT trigger"
-      echo "        docker-images.yml. Decide manually: add a versioned"
-      echo "        tag line, or accept it won't auto-publish."
+      echo "    Last line has no version counter to bump (e.g. a bare"
+      echo "    'latest' tag). 'latest' variants rebuild on any folder"
+      echo "    change, so this is fine; otherwise bump TAGS manually."
       ;;
     AMBIGUOUS*)
       echo "    !!! FROM's tag doesn't carry the same version detail as the"
