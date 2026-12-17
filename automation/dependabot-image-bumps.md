@@ -17,6 +17,8 @@ push to `master` changes a `**/**/TAGS` file (see its `on.push.paths`). The
 build script then pushes **every line** in that `TAGS` file as a literal
 Docker tag. Merging a dependabot PR that only touched the `Dockerfile` is a
 no-op release-wise — the new base image is never actually built and pushed.
+The one exception is variants whose `TAGS` contains `latest`: those rebuild on
+any change in their folder (see below).
 
 Two different `TAGS` conventions exist in this repo:
 
@@ -36,13 +38,12 @@ In both cases, only the **last non-blank line** changes — the earlier lines
 that get re-pushed pointing at the new build every time, so they're left as
 literal text.
 
-**Known gotcha — `silta-php-fpm/latest/TAGS`:** this file is just the literal
-line `latest`, with no patch number to bump at all. There is no way to force
-a content diff on it without either changing what tag(s) it publishes (adding
-a real second tag line) or accepting that the Dockerfile bump alone won't
-auto-publish. Git history shows this already happened once silently (a past
-PHP bump to this variant never got a matching `TAGS` change). Treat this one
-as a manual decision each time it comes up, not something to automate over.
+**`latest` variants (e.g. `silta-php-fpm/latest/TAGS`):** this file is just
+the literal line `latest`, with no patch number to bump. That's fine: the
+workflow also triggers on any change under a variant folder and rebuilds it
+when its `TAGS` contains `latest`, so the Dockerfile bump alone publishes it.
+(Before that rule was added, a PHP bump to this variant once silently never
+got published.)
 
 ### 2. Secondary version `ENV`/`ARG` vars
 
@@ -102,7 +103,7 @@ content, only by checking branch history.
 `bump-all-dependabot-images.sh [--apply] [--push]` lists every open
 `dependabot/docker/*` PR (`gh pr list`) and runs the above over each one,
 printing a final summary of failures, stale PRs (see below), and anything
-that needs a manual look (a no-trigger `TAGS`, or a drift-correction).
+that needs a manual look (a `TAGS` with no counter to bump, or a drift-correction).
 
 ### Typical usage
 
@@ -121,7 +122,7 @@ that needs a manual look (a no-trigger `TAGS`, or a drift-correction).
 ```
 
 Always run the dry run first and read the diffs — the scripts flag anomalies
-(no-trigger TAGS, drift, stale PRs) but a human still needs to decide what to
+(TAGS with no counter, drift, stale PRs) but a human still needs to decide what to
 do about them.
 
 ## Gotchas discovered while building this

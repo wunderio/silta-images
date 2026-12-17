@@ -34,14 +34,23 @@ The script does all three. Don't do them by hand — a manual pass is
 exactly how `APP_VERSION` in mariadb got missed once.
 
 **Consolidating several dependabot PRs into one.** It's fine (and less
-noisy) to cherry-pick several dependabot commits onto one `chore/dependabot-YYYYMMDD`
-branch and release them together. Run the script against that branch rather
-than each original PR — it diffs against `origin/master`, so it picks up
-every changed `Dockerfile` the same way. Close any original dependabot PRs
-that don't auto-close once the combined one is merged. Watch for:
+noisy) to release several dependabot bumps together on one
+`chore/dependabot-YYYYMMDD` branch. The script only handles a branch with
+exactly one changed `Dockerfile`, though, so run it on each original PR
+first and combine afterwards:
 
-- `silta-php-fpm/latest/TAGS` (literal `latest`, nothing to bump — manual
-  decision every time, see `dependabot-image-bumps.md`),
+```sh
+automation/bump-dependabot-image.sh <pr> --apply --push   # repeat per PR
+git switch -c chore/dependabot-YYYYMMDD origin/master
+git cherry-pick <dependabot-commit> <bump-commit> ...     # both commits of each PR
+```
+
+Close any original dependabot PRs that don't auto-close once the combined
+one is merged. Watch for:
+
+- variants whose `TAGS` is the literal `latest` (e.g. `silta-php-fpm/latest`):
+  nothing to bump there, and nothing needed — they rebuild on any change in
+  their folder (see step 3),
 - stale PRs whose change is already on `master` (the script reports these;
   just close them).
 
@@ -69,8 +78,9 @@ the expected versions).
 
 ## 3. Merge and publish
 
-Publishing only happens on `master` and only for images whose `TAGS` file
-changed. After merging, watch the `docker-images.yml` run: it builds and
+Publishing only happens on `master`, and only for variants whose `TAGS` file
+changed — except variants whose `TAGS` contains `latest`, which rebuild on any
+change in their folder. After merging, watch the `docker-images.yml` run: it builds and
 pushes, then triggers the downstream `*-project-k8s` pipelines mapped in
 `test-matrix.yml` and waits for them. A failed downstream deploy means the
 image is already pushed but broken in practice — fix forward with another

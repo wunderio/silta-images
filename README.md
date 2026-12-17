@@ -6,7 +6,8 @@ Image tags listed at `*/*/TAGS`
 
 Docker image publishing is triggered by GitHub Actions only when both are true:
 - the push target branch is `master`
-- at least one `*/*/TAGS` file changed in that push
+- at least one `*/*/TAGS` file changed in that push, or any file changed in a
+  variant folder whose `TAGS` contains `latest`
 
 If you change `TAGS` on a feature branch, the publish workflow does not run
 until that change is merged/pushed to `master`.
