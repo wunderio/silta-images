@@ -1,6 +1,6 @@
 # https://hub.docker.com/_/rabbitmq/tags
 # Use version with management plugin pre-installed (tag ends with -management) due to bitnami chart readiness/liveness probes
-FROM rabbitmq:4.4.1-management
+FROM rabbitmq:4.4.2-management
 
 # Download Bitnami scripts from specific commit
 ARG BITNAMI_CONTAINERS_COMMIT=045ca5c5e1faca2511242b84dee22f2f59d47ca6
