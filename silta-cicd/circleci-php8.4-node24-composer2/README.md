@@ -8,7 +8,7 @@ A docker image used circleCI, based on `cimg/php:8.4.x` with the following addit
 - Yarn
 
 ## Versions
-- PHP: 8.4.28
+- PHP: 8.4.29
 - Composer: 2.8.4
 - Node: 24.24.0
 - Yarn: 1.22.22
