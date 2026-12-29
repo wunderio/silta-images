@@ -1,6 +1,6 @@
 # https://hub.docker.com/_/rabbitmq/tags
 # Use version with management plugin pre-installed (tag ends with -management) due to bitnami chart readiness/liveness probes
-FROM rabbitmq:4.4.1-management
+FROM rabbitmq:4.4.2-management
 
 # Download Bitnami scripts from specific commit
 ARG BITNAMI_CONTAINERS_COMMIT=045ca5c5e1faca2511242b84dee22f2f59d47ca6
@@ -8,7 +8,7 @@ ARG BITNAMI_FILES_PATH=bitnami/rabbitmq/4.3/debian-12
 
 # Set environment variables
 ENV BITNAMI_APP_NAME="rabbitmq" \
-    BITNAMI_IMAGE_VERSION="4.4.1" \
+    BITNAMI_IMAGE_VERSION="4.4.2" \
     DISABLE_WELCOME_MESSAGE="true" \
     RABBITMQ_HOME="/opt/bitnami/rabbitmq" \
     PATH="/opt/bitnami/rabbitmq/sbin:$PATH" \
